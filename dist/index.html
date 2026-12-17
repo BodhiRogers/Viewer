@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<link rel="icon" href="../assets/images/favicon.png" type="image/x-icon" />
+<html lang="en">
+    <head>
+        <title>CU Denver Physics -- Laser Scan PointCloud Viewer</title>
+        <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+
+        <style>
+            html, body {
+                height: 100%;
+            }
+
+            #progress {
+                z-index: 2500;
+                display: 'block';
+                color: white;
+                font-size: 1.5em;
+            }
+
+            #offcanvasPointCloudSelect {
+                z-index: 3500;
+            }
+
+            #exampleModal {
+                z-index: 3500;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="mainWindow" class="container-fluid min-vh-100 d-flex flex-column">
+            <nav id="navbar" class="navbar navbar-dark navbar-fixed-top bg-dark" role="navigation">
+
+                <div class="container d-inline-block" style="height: 3em">
+
+                    <a href="https://clas.ucdenver.edu/physics/" class="d-flex align-items-center position-absolute top-0 start-0">
+                        <img src="./assets/images/ucd-logo-black.png" class="p-2 d-inline-block align-middle align-text-top" alt="CU Denver" width="20%" height="20%">
+                        <h6 class="p-2 d-inline-block align-middle navbar-text">
+                            3D Scan Lab <br>
+                            LiDAR Viewer
+                        </h6>
+                    </a>
+
+                    <ul class="nav ms-auto position-absolute top-0 end-0">
+                        <li class="nav-item p-2 pe-0 d-inline-block ms-auto">
+                            <button type="button" class="p-2 btn btn-sm btn-info d-inline-block" data-bs-toggle="modal" data-bs-target="#aboutUsModal">
+                                Get to Know Us!
+                            </button>
+                        </li>
+
+                        <li class="nav-item p-2 d-inline-block">
+                            <a href="./map" class="p-2 btn btn-sm btn-info d-inline-block" role="button"> Map </a>
+                        </li>
+                    </ul>
+
+                    <!--
+                    <button type="button" class="p-2 btn btn-info ms-auto d-inline-block" data-bs-toggle="modal" data-bs-target="#aboutUsModal">
+                        About Us
+                    </button>
+
+                    <button class="p-2 btn btn-dark d-inline-block" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPointCloudSelect" aria-controls="offcanvasPointCloudSelect">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    -->
+
+                </div>
+
+            </nav>
+
+            <!-- Modal -->
+            <div class="modal fade" id="aboutUsModal" tabindex="-1" aria-labelledby="aboutUsModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title" id="aboutUsModalLabel">About Us</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid">
+                            <div class="row justify-content-center align-items-center">
+                                <div class="col-md-3 ms-auto">
+                                    <a href="https://clas.ucdenver.edu/physics/" >
+                                        <img src="./assets/images/clas_physics_c_clr.png" class="p-2 img-fluid" alt="CU Denver Physics">
+                                    </a>
+                                </div>
+                                <div class="col-md-3 ms-auto">
+                                    <a href="https://irishheritageschool.com/">
+                                        <img src="./assets/images/IHS-logo.png" class="p-2 img-fluid" alt="Irish Heritage School">
+                                    </a>
+                                </div>
+                                <div class="col-md-3 ms-auto">
+                                    <a href="https://iafs.ie/">
+                                        <img src="./assets/images/iafs-logo.gif" class="p-2 img-fluid" alt="Irish Archaeology Field School">
+                                    </a>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <h4>Background</h4>
+                                <p style="text-indent: 2em">
+                                    In the summer of 2019, in partnership with the Irish Archaeology Field School (IAFS), we commenced
+                                a programme of 3D laser scanning, or digital conservation, of the upstanding remains of the Ferns
+                                medieval landscape, including the 13th century Marshal Castle, Edan's Cathedral, and 12th century
+                                St. Mary's Abbey.
+                                </p>
+                                <p>
+                                    The 3D scanning at Ferns has generated a detailed model comprised of billions of data points, down
+                                to millimeter accuracy in places, which can be used in a host of innovative ways relating to heritage
+                                management, outreach and education, archaeological research, remote touring, etc.  Most importantly, the
+                                data are an essential monitoring and conservation tool for the surveyed sites.
+                                </p>
+                                <p>
+                                    We hope that these completed 3D scans and subsequent models can be applied to augmented reality
+                                experiences to help tell the story of medieval Ferns.  These 3D models also make medieval Ferns more
+                                accessible to people unable to visit the sites and landscape, and can make hard to access areas of
+                                Marshal Castle (for example) accessible to those visiting the site.
+                                </p>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <h4>How to Use this Viewer</h4>
+                                    <p>
+                                        The scans available in the web viewer may be selected through the menu icon (three horizontal bars)
+                                        located in the top-right, within the navigation banner.<br>
+                                        <br>
+                                        To exit this dialog, click the "X" located near the top-right at the beginning of this dialog.  Or,
+                                        you can click anywhere outside of it.  To re-open this dialog, click "About Us" in the navigation bar
+                                        at the top of this page.
+                                    </p>
+                                <h5>On Desktop</h5>
+                                    <p style="text-indent: 2em">
+                                        To look around, click-and-drag with your mouse within the canvas.  You may zoom your view via the mousewheel, or
+                                        the two-finger "scroll" gesture on your trackpad.
+                                    </p>
+                                <h5>On Mobile</h5>
+                                    <p style="text-indent: 2em">
+                                        On mobile devices, you may touch-and-drag within the scene to look around.  To Zoom, place two fingers
+                                        on the scene, and perform a "pinch" gesture to zoom in, or "spread" gesture to zoom out.
+                                    </p>
+                                <h5>AR/VR</h5>
+                                    <h6>Mobile AR</h6>
+                                    <p style="text-indent: 2em">
+                                        For Mobile Augmented Reality, only Google Chrome on Android (greater than version 90) is supported.
+                                        Within a well-lit environment (for spatial tracking), load the page, and after the scene has fully loaded
+                                        in the browser, click the White-Shaded "Enter AR" button available at the bottom of the scene.<br>
+                                        <br>
+                                        To exit, drag from the top or bottom of the viewport for your device, and click the "Back" button for your
+                                        Android system.
+                                    </p>
+                                    <h6>Oculus Quest 2</h6>
+                                    <p style="text-indent: 2em">
+                                        For the Oculus Quest 2, stable performance is only available on modern graphics cards through the
+                                        "Virtual Desktop" portion available through the "Oculus Link" feature.  After connecting your
+                                        Oculus to your desktop computer running the Oculus software, enable Oculus Link through the dialogue
+                                        available through your headset.  Then, select the "Desktop" icon in the new menu available to you.
+                                        After these steps are complete, you may open your favorite browser on your desktop computer, navigating
+                                        to this site.  To enter VR, <b>while wearing the headset</b>, click the White-Shaded button at the bottom
+                                        of the scene that says "Enter VR".<br>
+                                        <br>
+                                        To exit, simply remove your headset, or use your computer's keyboard and mouse to click "Exit VR" at the bottom
+                                        of the scene as it appears on your computer's monitor.
+                                    </p>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <h4>Funding</h4>
+                                {FUNDING}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div id="button_placer" style="display: block;">
+
+            </div>
+
+            <div class="flex-grow-1 d-flex flex-column p-2 w-auto mw-100 h-100 mh-100">
+                <div id="viewContainer" class="flex-grow-1 w-auto mw-100 h-100 mh-100">
+                    <span id="progress" class="p-2 w-75 h-75 position-absolute align-middle"></span>
+                    <canvas id="3js-canvas" class="border p-0" style="display: block;"></canvas>
+                </div>
+            </div>
+
+
+        </div>
+
+        <script src="./main.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+    </body>
+</html>
